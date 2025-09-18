@@ -1,0 +1,133 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MyMauiApp.AddCategoryPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyMauiApp.ViewModels"
+             x:DataType="vm:AddCategoryViewModel"
+             Title="Add Category"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="20">
+            <!-- Header -->
+            <Label Text="Add New Category" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}"
+                   HorizontalOptions="Center" />
+
+            <!-- Category Name -->
+            <Frame BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource Gray800}}"
+                   CornerRadius="8"
+                   Padding="15">
+                <StackLayout>
+                    <Label Text="Category Name" 
+                           FontSize="16" 
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}"
+                           Margin="0,0,0,5" />
+                    <Entry Text="{Binding CategoryName}" 
+                           Placeholder="Enter category name"
+                           FontSize="16" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Category Description -->
+            <Frame BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource Gray800}}"
+                   CornerRadius="8"
+                   Padding="15">
+                <StackLayout>
+                    <Label Text="Category Description" 
+                           FontSize="16" 
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}"
+                           Margin="0,0,0,5" />
+                    <Editor Text="{Binding CategoryDescription}" 
+                            Placeholder="Enter category description"
+                            FontSize="16"
+                            HeightRequest="100" />
+                </StackLayout>
+            </Frame>
+
+            <!-- Image Selection -->
+            <Frame BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource Gray800}}"
+                   CornerRadius="8"
+                   Padding="15">
+                <StackLayout>
+                    <Label Text="Category Image" 
+                           FontSize="16" 
+                           FontAttributes="Bold"
+                           TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}"
+                           Margin="0,0,0,10" />
+                    
+                    <!-- Image Preview -->
+                    <Frame IsVisible="{Binding HasImage}"
+                           BackgroundColor="LightGray"
+                           CornerRadius="8"
+                           Padding="5"
+                           HeightRequest="200">
+                        <Image Source="{Binding SelectedImageSource}"
+                               Aspect="AspectFit" />
+                    </Frame>
+
+                    <!-- Image Selection Buttons -->
+                    <StackLayout Orientation="Horizontal" 
+                                 HorizontalOptions="Center"
+                                 Spacing="10">
+                        <Button Text="Select Image" 
+                                Command="{Binding SelectImageCommand}"
+                                BackgroundColor="{StaticResource Primary}"
+                                TextColor="White"
+                                FontSize="14"
+                                Padding="15,8" />
+                        
+                        <Button Text="Remove Image" 
+                                Command="{Binding RemoveImageCommand}"
+                                BackgroundColor="Red"
+                                TextColor="White"
+                                FontSize="14"
+                                Padding="15,8"
+                                IsVisible="{Binding HasImage}" />
+                    </StackLayout>
+                </StackLayout>
+            </Frame>
+
+            <!-- Action Buttons -->
+            <StackLayout Orientation="Horizontal" 
+                         HorizontalOptions="Center"
+                         Spacing="15">
+                <Button Text="Save Category" 
+                        Command="{Binding SaveCategoryCommand}"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        Padding="20,12"
+                        IsEnabled="{Binding IsNotLoading}" />
+                
+                <Button Text="Cancel" 
+                        Command="{Binding CancelCommand}"
+                        BackgroundColor="Gray"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        Padding="20,12"
+                        IsEnabled="{Binding IsNotLoading}" />
+            </StackLayout>
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsVisible="{Binding IsLoading}" 
+                               IsRunning="{Binding IsLoading}" 
+                               Color="{StaticResource Primary}" 
+                               VerticalOptions="Center" 
+                               HorizontalOptions="Center" />
+
+            <!-- Error Message -->
+            <Label Text="{Binding ErrorMessage}" 
+                   IsVisible="{Binding HasError}" 
+                   TextColor="Red" 
+                   FontSize="14" 
+                   HorizontalOptions="Center" />
+        </StackLayout>
+    </ScrollView>
+</ContentPage>

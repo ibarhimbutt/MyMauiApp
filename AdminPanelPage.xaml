@@ -1,0 +1,62 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MyMauiApp.AdminPanelPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyMauiApp.ViewModels"
+             x:DataType="vm:AdminPanelViewModel"
+             Title="Admin Panel"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}">
+
+    <Grid RowDefinitions="Auto,*">
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="20,10" BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}">
+            <Label Text="Admin Panel" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   TextColor="White" 
+                   VerticalOptions="Center" />
+        </Grid>
+
+        <!-- Sidebar Navigation -->
+        <Grid Grid.Row="1" Padding="20">
+            <StackLayout Spacing="15">
+                <Label Text="Category Management" 
+                       FontSize="20" 
+                       FontAttributes="Bold" 
+                       TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}"
+                       Margin="0,0,0,10" />
+
+                <!-- Add Category Button -->
+                <Button Text="Add Category" 
+                        Command="{Binding AddCategoryCommand}"
+                        BackgroundColor="{StaticResource Primary}"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="50" />
+
+                <!-- Manage Categories Button -->
+                <Button Text="Manage Categories" 
+                        Command="{Binding ManageCategoriesCommand}"
+                        BackgroundColor="{StaticResource Secondary}"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="50" />
+
+                <!-- Back to Products Button -->
+                <Button Text="Back to Products" 
+                        Command="{Binding BackToProductsCommand}"
+                        BackgroundColor="Gray"
+                        TextColor="White"
+                        FontSize="16"
+                        FontAttributes="Bold"
+                        CornerRadius="8"
+                        HeightRequest="50"
+                        Margin="0,20,0,0" />
+            </StackLayout>
+        </Grid>
+    </Grid>
+</ContentPage>

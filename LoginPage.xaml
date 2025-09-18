@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MyMauiApp.LoginPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:viewmodels="clr-namespace:MyMauiApp.ViewModels"
+             x:DataType="viewmodels:LoginViewModel"
+             Title="Login"
+             BackgroundColor="{DynamicResource PageBackgroundColor}">
+
+    <ScrollView>
+        <StackLayout Padding="20" Spacing="20" VerticalOptions="CenterAndExpand">
+            
+            <!-- Header -->
+            <StackLayout Spacing="10" HorizontalOptions="Center">
+                <Label Text="Welcome Back!" 
+                       FontSize="32" 
+                       FontAttributes="Bold" 
+                       HorizontalOptions="Center"
+                       TextColor="{DynamicResource PrimaryTextColor}"/>
+                <Label Text="Sign in to your account" 
+                       FontSize="16" 
+                       HorizontalOptions="Center"
+                       TextColor="{DynamicResource SecondaryTextColor}"/>
+            </StackLayout>
+
+            <!-- Email Entry -->
+            <StackLayout Spacing="5">
+                <Label Text="Email" 
+                       FontSize="14" 
+                       FontAttributes="Bold"
+                       TextColor="{DynamicResource PrimaryTextColor}"/>
+                <Entry Text="{Binding Email}"
+                       Placeholder="Enter your email"
+                       Keyboard="Email"
+                       BackgroundColor="{DynamicResource EntryBackgroundColor}"
+                       TextColor="{DynamicResource PrimaryTextColor}"
+                       PlaceholderColor="{DynamicResource PlaceholderTextColor}"/>
+            </StackLayout>
+
+            <!-- Password Entry -->
+            <StackLayout Spacing="5">
+                <Label Text="Password" 
+                       FontSize="14" 
+                       FontAttributes="Bold"
+                       TextColor="{DynamicResource PrimaryTextColor}"/>
+                <Entry Text="{Binding Password}"
+                       Placeholder="Enter your password"
+                       IsPassword="True"
+                       BackgroundColor="{DynamicResource EntryBackgroundColor}"
+                       TextColor="{DynamicResource PrimaryTextColor}"
+                       PlaceholderColor="{DynamicResource PlaceholderTextColor}"/>
+            </StackLayout>
+
+            <!-- Error Message -->
+            <Label Text="{Binding ErrorMessage}"
+                   IsVisible="{Binding ErrorMessage, Converter={StaticResource StringToBoolConverter}}"
+                   TextColor="{DynamicResource ErrorTextColor}"
+                   FontSize="14"
+                   HorizontalOptions="Center"
+                   HorizontalTextAlignment="Center"/>
+
+            <!-- Login Button -->
+            <Button Text="Sign In"
+                    Command="{Binding LoginCommand}"
+                    IsEnabled="{Binding IsLoading, Converter={StaticResource InvertedBoolConverter}}"
+                    BackgroundColor="{DynamicResource PrimaryColor}"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    HeightRequest="50"/>
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsVisible="{Binding IsLoading}"
+                              IsRunning="{Binding IsLoading}"
+                              Color="{DynamicResource PrimaryColor}"
+                              HorizontalOptions="Center"/>
+
+            <!-- Register Link -->
+            <StackLayout Orientation="Horizontal" HorizontalOptions="Center" Spacing="5">
+                <Label Text="Don't have an account?" 
+                       TextColor="{DynamicResource SecondaryTextColor}"
+                       FontSize="14"/>
+                <Label Text="Sign Up" 
+                       TextColor="{DynamicResource PrimaryColor}"
+                       FontSize="14"
+                       FontAttributes="Bold">
+                    <Label.GestureRecognizers>
+                        <TapGestureRecognizer Command="{Binding NavigateToRegisterCommand}"/>
+                    </Label.GestureRecognizers>
+                </Label>
+            </StackLayout>
+
+        </StackLayout>
+    </ScrollView>
+
+</ContentPage>

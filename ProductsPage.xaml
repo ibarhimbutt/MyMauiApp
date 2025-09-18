@@ -1,0 +1,139 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MyMauiApp.ProductsPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyMauiApp.ViewModels"
+             xmlns:local="clr-namespace:MyMauiApp.Models"
+             x:DataType="vm:ProductsViewModel"
+             Title="Products"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="20,10" BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Text="Products" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   TextColor="White" 
+                   VerticalOptions="Center" />
+            
+            <Button Grid.Column="1" 
+                    Text="Admin Panel" 
+                    BackgroundColor="White" 
+                    TextColor="{StaticResource Primary}" 
+                    FontAttributes="Bold"
+                    Command="{Binding NavigateToAdminCommand}"
+                    Padding="15,8" />
+        </Grid>
+
+        <!-- Categories Section -->
+        <StackLayout Grid.Row="1" Padding="20" Spacing="15">
+            <Label Text="Categories" 
+                   FontSize="20" 
+                   FontAttributes="Bold" 
+                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+
+            <RefreshView IsRefreshing="{Binding IsRefreshing}" 
+                         Command="{Binding RefreshCommand}">
+                <CollectionView ItemsSource="{Binding Categories}" 
+                                BackgroundColor="Transparent">
+                    <CollectionView.ItemTemplate>
+                        <DataTemplate x:DataType="local:Category">
+                            <Frame BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource Gray800}}"
+                                   Margin="0,5" 
+                                   CornerRadius="8"
+                                   Padding="15">
+                                <Grid>
+                                    <Grid.ColumnDefinitions>
+                                        <ColumnDefinition Width="Auto" />
+                                        <ColumnDefinition Width="*" />
+                                        <ColumnDefinition Width="Auto" />
+                                    </Grid.ColumnDefinitions>
+                                    
+                                    <!-- Category Image -->
+                                    <Frame Grid.Column="0"
+                                           BackgroundColor="LightGray"
+                                           CornerRadius="8"
+                                           Padding="5"
+                                           WidthRequest="80"
+                                           HeightRequest="80"
+                                           Margin="0,0,15,0">
+                                        <Image Source="{Binding ImageBase64, Converter={StaticResource Base64ToImageConverter}}"
+                                               Aspect="AspectFit" />
+                                    </Frame>
+                                    
+                                    <StackLayout Grid.Column="1">
+                                        <Label Text="{Binding Name}" 
+                                               FontSize="18" 
+                                               FontAttributes="Bold"
+                                               TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}"/>
+                                        <Label Text="{Binding Description}" 
+                                               FontSize="14"
+                                               TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray300}}"
+                                               Margin="0,5,0,0"/>
+                                    </StackLayout>
+                                    
+                                    <Label Grid.Column="2" 
+                                           Text="{Binding IsActive, Converter={StaticResource BoolToStatusConverter}}" 
+                                           FontSize="12" 
+                                           TextColor="{Binding IsActive, Converter={StaticResource BoolToColorConverter}}"
+                                           BackgroundColor="{Binding IsActive, Converter={StaticResource BoolToBackgroundColorConverter}}"
+                                           Padding="8,4"
+                                           VerticalOptions="Center" />
+                                </Grid>
+                            </Frame>
+                        </DataTemplate>
+                    </CollectionView.ItemTemplate>
+                </CollectionView>
+            </RefreshView>
+
+
+            <!-- Loading Indicator -->
+            <ActivityIndicator IsVisible="{Binding IsLoading}" 
+                               IsRunning="{Binding IsLoading}" 
+                               Color="{StaticResource Primary}" 
+                               VerticalOptions="Center" 
+                               HorizontalOptions="Center" />
+
+            <!-- Empty State -->
+            <StackLayout IsVisible="{Binding IsEmpty}" 
+                         VerticalOptions="Center" 
+                         HorizontalOptions="Center">
+                <Label Text="No categories found" 
+                       FontSize="18" 
+                       TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray400}}"
+                       HorizontalOptions="Center" />
+            </StackLayout>
+        </StackLayout>
+
+        <!-- Error Message -->
+        <Label Grid.Row="2" 
+               Text="{Binding ErrorMessage}" 
+               IsVisible="{Binding HasError}" 
+               TextColor="Red" 
+               FontSize="14" 
+               HorizontalOptions="Center" 
+               Margin="20" />
+
+        <!-- Bottom Action Bar -->
+        <Grid Grid.Row="2" 
+              BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource Gray800}}"
+              Padding="20,10">
+            <Button Text="Logout" 
+                    Command="{Binding LogoutCommand}"
+                    BackgroundColor="Red"
+                    TextColor="White"
+                    FontSize="16"
+                    FontAttributes="Bold"
+                    CornerRadius="8"
+                    HeightRequest="50" />
+        </Grid>
+    </Grid>
+
+</ContentPage>

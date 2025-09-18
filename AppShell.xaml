@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell
+    x:Class="MyMauiApp.AppShell"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    xmlns:local="clr-namespace:MyMauiApp"
+    Title="MyMauiApp"
+    FlyoutBehavior="Disabled">
+
+    <ShellContent
+        Title="Login"
+        ContentTemplate="{DataTemplate local:LoginPage}"
+        Route="LoginPage" />
+
+    <ShellContent
+        Title="Home"
+        ContentTemplate="{DataTemplate local:MainPage}"
+        Route="MainPage" />
+
+    <ShellContent
+        Title="Register"
+        ContentTemplate="{DataTemplate local:RegisterPage}"
+        Route="RegisterPage" />
+
+    <ShellContent
+        Title="Products"
+        ContentTemplate="{DataTemplate local:ProductsPage}"
+        Route="ProductsPage" />
+
+    <ShellContent
+        Title="Admin Panel"
+        ContentTemplate="{DataTemplate local:AdminPanelPage}"
+        Route="AdminPanelPage" />
+
+    <ShellContent
+        Title="Add Category"
+        ContentTemplate="{DataTemplate local:AddCategoryPage}"
+        Route="AddCategoryPage" />
+
+    <ShellContent
+        Title="Manage Categories"
+        ContentTemplate="{DataTemplate local:ManageCategoriesPage}"
+        Route="ManageCategoriesPage" />
+
+</Shell>

@@ -1,0 +1,162 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage x:Class="MyMauiApp.ManageCategoriesPage"
+             xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MyMauiApp.ViewModels"
+             xmlns:local="clr-namespace:MyMauiApp.Models"
+             x:DataType="vm:ManageCategoriesViewModel"
+             Title="Manage Categories"
+             BackgroundColor="{AppThemeBinding Light={StaticResource Gray100}, Dark={StaticResource Gray900}}">
+
+    <Grid RowDefinitions="Auto,*,Auto">
+        <!-- Header -->
+        <Grid Grid.Row="0" Padding="20,10" BackgroundColor="{AppThemeBinding Light={StaticResource Primary}, Dark={StaticResource Primary}}">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="*" />
+                <ColumnDefinition Width="Auto" />
+            </Grid.ColumnDefinitions>
+            
+            <Label Grid.Column="0" 
+                   Text="Manage Categories" 
+                   FontSize="24" 
+                   FontAttributes="Bold" 
+                   TextColor="White" 
+                   VerticalOptions="Center" />
+            
+            <Button Grid.Column="1" 
+                    Text="Add New" 
+                    BackgroundColor="White" 
+                    TextColor="{StaticResource Primary}" 
+                    FontAttributes="Bold"
+                    Command="{Binding AddCategoryCommand}"
+                    Padding="15,8" />
+        </Grid>
+
+        <!-- Categories List -->
+        <RefreshView Grid.Row="1" 
+                     IsRefreshing="{Binding IsRefreshing}" 
+                     Command="{Binding RefreshCommand}">
+            <CollectionView ItemsSource="{Binding Categories}" 
+                            BackgroundColor="Transparent">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate x:DataType="local:Category">
+                        <Grid Padding="15,10" 
+                              BackgroundColor="{AppThemeBinding Light=White, Dark={StaticResource Gray800}}"
+                              Margin="10,5">
+                            <Grid.RowDefinitions>
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                                <RowDefinition Height="Auto" />
+                            </Grid.RowDefinitions>
+                            <Grid.ColumnDefinitions>
+                                <ColumnDefinition Width="Auto" />
+                                <ColumnDefinition Width="*" />
+                                <ColumnDefinition Width="Auto" />
+                            </Grid.ColumnDefinitions>
+
+                            <!-- Category Image -->
+                            <Frame Grid.Row="0" 
+                                   Grid.RowSpan="3"
+                                   Grid.Column="0"
+                                   BackgroundColor="LightGray"
+                                   CornerRadius="8"
+                                   Padding="5"
+                                   WidthRequest="80"
+                                   HeightRequest="80"
+                                   Margin="0,0,15,0">
+                                <Image Source="{Binding ImageBase64, Converter={StaticResource Base64ToImageConverter}}"
+                                       Aspect="AspectFit" />
+                            </Frame>
+
+                            <!-- Category Name -->
+                            <Label Grid.Row="0" 
+                                   Grid.Column="1"
+                                   Text="{Binding Name}" 
+                                   FontSize="18" 
+                                   FontAttributes="Bold" 
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray900}, Dark=White}" />
+
+                            <!-- Category Description -->
+                            <Label Grid.Row="1" 
+                                   Grid.Column="1"
+                                   Text="{Binding Description}" 
+                                   FontSize="14" 
+                                   TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray300}}"
+                                   Margin="0,5,0,0" />
+
+                            <!-- Status -->
+                            <StackLayout Grid.Row="2" 
+                                         Grid.Column="1"
+                                         Orientation="Horizontal" 
+                                         Margin="0,10,0,0">
+                                <Label Text="{Binding IsActive, Converter={StaticResource BoolToStatusConverter}}" 
+                                       FontSize="12" 
+                                       TextColor="{Binding IsActive, Converter={StaticResource BoolToColorConverter}}"
+                                       BackgroundColor="{Binding IsActive, Converter={StaticResource BoolToBackgroundColorConverter}}"
+                                       Padding="8,4" />
+                            </StackLayout>
+
+                            <!-- Action Buttons -->
+                            <StackLayout Grid.Row="0" 
+                                         Grid.RowSpan="3"
+                                         Grid.Column="2"
+                                         Orientation="Horizontal" 
+                                         VerticalOptions="Center">
+                                <Button Text="Edit" 
+                                        BackgroundColor="{StaticResource Primary}" 
+                                        TextColor="White" 
+                                        FontSize="12"
+                                        Padding="10,5"
+                                        Margin="5,0"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ManageCategoriesViewModel}}, Path=EditCategoryCommand}"
+                                        CommandParameter="{Binding}" />
+                                
+                                <Button Text="Delete" 
+                                        BackgroundColor="Red" 
+                                        TextColor="White" 
+                                        FontSize="12"
+                                        Padding="10,5"
+                                        Margin="5,0"
+                                        Command="{Binding Source={RelativeSource AncestorType={x:Type vm:ManageCategoriesViewModel}}, Path=DeleteCategoryCommand}"
+                                        CommandParameter="{Binding}" />
+                            </StackLayout>
+                        </Grid>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </RefreshView>
+
+        <!-- Loading Indicator -->
+        <ActivityIndicator Grid.Row="1" 
+                           IsVisible="{Binding IsLoading}" 
+                           IsRunning="{Binding IsLoading}" 
+                           Color="{StaticResource Primary}" 
+                           VerticalOptions="Center" 
+                           HorizontalOptions="Center" />
+
+        <!-- Empty State -->
+        <StackLayout Grid.Row="1" 
+                     IsVisible="{Binding IsEmpty}" 
+                     VerticalOptions="Center" 
+                     HorizontalOptions="Center">
+            <Label Text="No categories found" 
+                   FontSize="18" 
+                   TextColor="{AppThemeBinding Light={StaticResource Gray600}, Dark={StaticResource Gray400}}"
+                   HorizontalOptions="Center" />
+            <Label Text="Tap 'Add New' to create your first category" 
+                   FontSize="14" 
+                   TextColor="{AppThemeBinding Light={StaticResource Gray500}, Dark={StaticResource Gray500}}"
+                   HorizontalOptions="Center" 
+                   Margin="0,10,0,0" />
+        </StackLayout>
+
+        <!-- Error Message -->
+        <Label Grid.Row="2" 
+               Text="{Binding ErrorMessage}" 
+               IsVisible="{Binding HasError}" 
+               TextColor="Red" 
+               FontSize="14" 
+               HorizontalOptions="Center" 
+               Margin="20" />
+    </Grid>
+</ContentPage>

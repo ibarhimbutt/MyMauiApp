@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "814810436907",
+    "project_id": "mobileshop-bd618",
+    "storage_bucket": "mobileshop-bd618.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:814810436907:android:bd7bd5c55ee87f918a216e",
+        "android_client_info": {
+          "package_name": "com.companyname.mymauiapp"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyC_cTu_kIYGrYr7ctzzAn_7spj8ZHWFS2g"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
